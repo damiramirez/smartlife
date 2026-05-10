@@ -1,0 +1,194 @@
+{
+  "info": {
+    "_postman_id": "c7e2b9a1-5d41-4f2e-9c12-aabbccddeeff",
+    "name": "SmartLife Trends Service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Colección para probar tendencias de consumo (trends-service). Puerto por defecto 8083.\n\nSolo existe un producto sembrado por defecto (`productoId` = 1, \"Smart Tv 50\" / ElectroMart). No hay alta de productos vía API."
+  },
+  "item": [
+    {
+      "name": "Tendencias",
+      "item": [
+        {
+          "name": "Obtener tendencia (GET /trends-service/trends/productos/{id})",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/trends-service/trends/productos/{{productoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["trends-service", "trends", "productos", "{{productoId}}"]
+            },
+            "description": "Único producto sembrado: id 1."
+          }
+        },
+        {
+          "name": "Listar productos (GET /trends-service/trends/productos)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/trends-service/trends/productos",
+              "host": ["{{baseUrl}}"],
+              "path": ["trends-service", "trends", "productos"]
+            },
+            "description": "Lista con un único elemento (producto seed id 1)."
+          }
+        },
+        {
+          "name": "Like (POST /trends-service/trends/productos/{id}/likes)",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/trends-service/trends/productos/{{productoId}}/likes",
+              "host": ["{{baseUrl}}"],
+              "path": ["trends-service", "trends", "productos", "{{productoId}}", "likes"]
+            }
+          },
+          "response": [
+            {
+              "name": "Ejemplo respuesta",
+              "originalRequest": {},
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": "{\n  \"productoId\": 1,\n  \"likesTotales\": 1,\n  \"dislikesTotales\": 0\n}"
+            }
+          ]
+        },
+        {
+          "name": "Dislike (POST /trends-service/trends/productos/{id}/dislikes)",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/trends-service/trends/productos/{{productoId}}/dislikes",
+              "host": ["{{baseUrl}}"],
+              "path": ["trends-service", "trends", "productos", "{{productoId}}", "dislikes"]
+            }
+          },
+          "response": [
+            {
+              "name": "Ejemplo respuesta",
+              "originalRequest": {},
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": "{\n  \"productoId\": 1,\n  \"likesTotales\": 1,\n  \"dislikesTotales\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "Registrar venta test (POST /trends-service/trends/productos/ventas/test)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productoId\": {{productoId}},\n  \"cantidadVendida\": 3\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/trends-service/trends/productos/ventas/test",
+              "host": ["{{baseUrl}}"],
+              "path": ["trends-service", "trends", "productos", "ventas", "test"]
+            }
+          },
+          "response": [
+            {
+              "name": "Ejemplo respuesta",
+              "originalRequest": {},
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": "{\n  \"productoId\": 1,\n  \"detalle\": \"📊 - ElectroMart Smart Tv 50 Electrónicos\",\n  \"likes\": 0,\n  \"dislikes\": 0,\n  \"cantVentas\": 3\n}"
+            }
+          ]
+        },
+        {
+          "name": "Escenario completo 1 - Consultar producto",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/trends-service/trends/productos/{{productoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["trends-service", "trends", "productos", "{{productoId}}"]
+            }
+          },
+          "description": "Producto único seed (id 1)."
+        },
+        {
+          "name": "Escenario completo 2 - Sumar like",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/trends-service/trends/productos/{{productoId}}/likes",
+              "host": ["{{baseUrl}}"],
+              "path": ["trends-service", "trends", "productos", "{{productoId}}", "likes"]
+            }
+          }
+        },
+        {
+          "name": "Escenario completo 3 - Sumar dislike",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/trends-service/trends/productos/{{productoId}}/dislikes",
+              "host": ["{{baseUrl}}"],
+              "path": ["trends-service", "trends", "productos", "{{productoId}}", "dislikes"]
+            }
+          }
+        },
+        {
+          "name": "Escenario completo 4 - Registrar venta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productoId\": {{productoId}},\n  \"cantidadVendida\": 5\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/trends-service/trends/productos/ventas/test",
+              "host": ["{{baseUrl}}"],
+              "path": ["trends-service", "trends", "productos", "ventas", "test"]
+            }
+          }
+        },
+        {
+          "name": "Escenario completo 5 - Consultar producto final",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/trends-service/trends/productos/{{productoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["trends-service", "trends", "productos", "{{productoId}}"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8083"
+    },
+    {
+      "key": "productoId",
+      "value": "1"
+    }
+  ]
+}
